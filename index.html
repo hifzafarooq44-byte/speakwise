@@ -1,1 +1,409 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport"
+content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#087f84">
+<title>SpeakWise — Your Communication Journey</title>
+<style>
+*{box-sizing:border-box}
+:root{
+ --bg:#eff8fa;--card:#fff;--ink:#173b4b;--muted:#627e8b;
+ --green:#078973;--blue:#2679b8;--soft:#e1f5ed;
+ --line:#d9e9ed;--gold:#e6a327;--red:#b94f59;
+ --shadow:0 7px 25px #175c7510;
+}
+body.dark{
+ --bg:#0c202e;--card:#142f40;--ink:#e7f7fc;
+ --muted:#a1bfca;--soft:#19483f;--line:#284a5b;
+ --green:#50d5b0;--blue:#71bdf4;--gold:#ffce67;
+ --red:#ff929d;
+}
+body{
+ margin:0;background:var(--bg);color:var(--ink);
+ font:15px/1.6 system-ui,-apple-system,BlinkMacSystemFont,
+ "Segoe UI",sans-serif;
+}
+button,input,select,textarea{font:inherit}
+button{cursor:pointer;transition:.2s;touch-action:manipulation}
+button:hover{transform:translateY(-2px)}
+button:active{transform:scale(.98)}
+button:focus-visible{outline:3px solid #f2b84e;outline-offset:3px}
+button:disabled{cursor:default;transform:none}
+h1,h2,h3,h4,p{margin:0 0 10px}
+h1{font-size:30px;letter-spacing:-1px;line-height:1.2}
+h2{font-size:23px;letter-spacing:-.6px;line-height:1.3}
+h3{font-size:17px;line-height:1.4}
+small,.muted{color:var(--muted)}
+header{
+ background:var(--card);border-bottom:1px solid var(--line);
+ position:sticky;top:0;z-index:10;
+}
+.top{
+ max-width:1100px;margin:auto;padding:14px 20px;
+ display:flex;align-items:center;justify-content:space-between;gap:8px;
+}
+.logo{font-size:23px;font-weight:850;letter-spacing:-1px;color:var(--green)}
+.row{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.between{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.wrap{max-width:1100px;margin:auto;padding:24px 18px 115px}
+.card{
+ background:var(--card);border:1px solid var(--line);
+ border-radius:23px;padding:21px;box-shadow:var(--shadow);margin-bottom:17px;
+}
+.hero{
+ background:linear-gradient(125deg,#105b88,#078e87 65%,#48b995);
+ color:white;border:0;position:relative;overflow:hidden;
+ min-height:265px;display:flex;align-items:center;padding:30px;
+}
+.hero .content{position:relative;z-index:2;max-width:62%}
+.hero p{color:#e3fffa}
+.hero svg{position:absolute;bottom:0;right:0;width:55%;height:100%}
+.eyebrow{font-size:11px;letter-spacing:2px;font-weight:800;margin-bottom:10px}
+.btn{
+ border:0;color:white;background:linear-gradient(115deg,#087e90,#099b79);
+ border-radius:13px;padding:12px 19px;font-weight:700;
+ display:inline-flex;justify-content:center;align-items:center;gap:7px;
+}
+.white{background:white;color:#086e74}
+.secondary{background:var(--soft);color:var(--green)}
+.outline{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.icon{
+ border:1px solid var(--line);background:var(--card);color:var(--ink);
+ padding:8px 12px;border-radius:12px;
+}
+.pill{
+ background:var(--soft);color:var(--green);padding:5px 11px;
+ font-size:12px;border-radius:30px;font-weight:750;display:inline-block;
+}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.stat{padding:17px;text-align:center}
+.stat b{display:block;font-size:25px;letter-spacing:-.5px}
+.stat span{color:var(--muted);font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:15px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:17px}
+.world{
+ text-align:left;width:100%;position:relative;overflow:hidden;
+ color:var(--ink);margin:0;display:flex;flex-direction:column;
+}
+.world:hover{border-color:var(--green);box-shadow:0 12px 25px #008e8020}
+.worldart{
+ width:100%;height:108px;border-radius:16px;position:relative;
+ overflow:hidden;display:grid;place-items:center;margin-bottom:13px;
+}
+.worldart svg{position:absolute;width:100%;height:100%;inset:0}
+.worldart span{
+ position:relative;font-size:40px;filter:drop-shadow(0 5px 6px #173e5140)
+}
+.progress{
+ background:var(--line);height:9px;border-radius:12px;overflow:hidden;
+ margin:10px 0;
+}
+.progress div{
+ height:100%;background:linear-gradient(90deg,#1fa2bb,#48cb8d);
+ border-radius:20px;transition:width .5s;
+}
+nav{
+ position:fixed;bottom:0;left:0;right:0;background:var(--card);
+ border-top:1px solid var(--line);z-index:20;
+ padding-bottom:env(safe-area-inset-bottom);
+}
+.navinside{display:flex;max-width:780px;margin:auto;justify-content:space-around}
+nav button{
+ flex:1;border:none;padding:11px 3px;background:none;
+ color:var(--muted);font-size:11px;font-weight:650;
+}
+nav button b{font-size:21px;display:block;margin-bottom:3px}
+nav button.active{color:var(--green);background:var(--soft);border-radius:15px}
+.section{margin:24px 0 14px}
+.lesson{
+ border:1px solid var(--line);width:100%;display:flex;align-items:center;
+ gap:14px;background:var(--card);color:var(--ink);border-radius:15px;
+ padding:14px;text-align:left;margin-top:8px;
+}
+.number{
+ min-width:42px;height:42px;display:grid;place-items:center;
+ border-radius:14px;background:var(--soft);color:var(--green);font-weight:800;
+}
+.lesson .name{flex:1}
+.lesson.done .number{background:#129b78;color:white}
+.lesson:hover{border-color:var(--green)}
+input,textarea,select{
+ background:var(--card);color:var(--ink);border:1px solid var(--line);
+ width:100%;border-radius:13px;padding:13px;
+}
+textarea{min-height:140px;resize:vertical}
+.answer{
+ padding:15px;border:2px solid var(--line);background:var(--card);
+ color:var(--ink);text-align:left;display:flex;align-items:center;
+ gap:13px;width:100%;margin-bottom:11px;border-radius:16px;
+}
+.answer:not(:disabled):hover{border-color:var(--green);background:var(--soft)}
+.answer.right{background:var(--soft);border-color:var(--green)}
+.answer.wrong{border-color:var(--red);background:#e46b7312}
+.box{padding:16px;border-radius:16px;margin:12px 0;background:var(--soft)}
+.warn{background:#e7a93217;border:1px solid #e7a93255}
+.danger{background:#e1717712;border:1px solid #e1717740}
+.quote{border-left:4px solid var(--green);padding:12px 18px;
+ background:var(--soft);border-radius:0 14px 14px 0;font-size:17px}
+.center{text-align:center}
+.bigicon{font-size:47px}
+.game{
+ text-align:left;cursor:pointer;color:var(--ink);margin:0;
+}
+.game p{color:var(--muted);font-size:13px}
+.badge{text-align:center;padding:16px 8px;margin:0}
+.locked{opacity:.48;filter:grayscale(1)}
+.toast{
+ position:fixed;z-index:100;bottom:98px;left:50%;
+ transform:translateX(-50%);background:#104e54;color:white;
+ padding:13px 20px;border-radius:15px;
+ box-shadow:0 8px 30px #032b3440;max-width:90%;text-align:center;
+}
+.hide{display:none!important}
+#musicpanel{
+ position:fixed;z-index:40;top:70px;right:12px;width:min(350px,94vw);
+}
+details summary{cursor:pointer;font-weight:700}
+details p{margin-top:10px}
+.book{padding:12px 0;border-bottom:1px solid var(--line)}
+.timer{font-size:55px;font-weight:850;color:var(--green);letter-spacing:-2px}
+.confetti{
+ position:fixed;top:-20px;pointer-events:none;z-index:60;
+ animation:fall 2.2s ease-in forwards;
+}
+@keyframes fall{to{transform:translateY(110vh) rotate(600deg)}}
+.fade{animation:appear .3s ease}
+@keyframes appear{from{opacity:.15;transform:translateY(8px)}}
+@media(max-width:750px){
+ .grid{grid-template-columns:1fr 1fr}
+ .two{grid-template-columns:1fr;gap:0}
+ .stats{grid-template-columns:repeat(4,1fr);gap:7px}
+ .stat{padding:11px 3px;border-radius:16px}
+ .stat b{font-size:20px}.stat span{font-size:10px}
+ .hero .content{max-width:83%}
+ .hero svg{opacity:.65;width:70%}
+ .hero{padding:23px;min-height:255px}
+ h1{font-size:26px}
+ .card{padding:17px}
+ .world{padding:12px}
+ .world h3{font-size:15px}
+ .worldart{height:90px}
+ .wrap{padding:16px 13px 105px}
+ .top{padding:12px 13px}
+ .logo{font-size:21px}
+ .grid{gap:10px}
+}
+@media(max-width:370px){
+ .stats{grid-template-columns:1fr 1fr}
+ .grid{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){
+ *{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+<body>
+<header>
+<div class="top">
+ <div class="logo">🌿 SpeakWise</div>
+ <div class="row">
+  <span class="pill" id="topxp">⭐ 0</span>
+  <button class="icon" id="musicicon" onclick="musicPanel()"
+  aria-label="Music settings">🎹</button>
+  <button class="icon" onclick="dark()" id="theme"
+  aria-label="Change theme">🌙</button>
+ </div>
+</div>
+</header>
 
+<div class="card hide" id="musicpanel">
+ <div class="between">
+ <h3>🎹 Serenity Studio</h3>
+ <button class="icon" onclick="musicPanel()">✕</button>
+ </div>
+ <p class="muted">Original synthesized piano-style ambience.</p>
+ <select id="track" onchange="changeTrack()">
+ <option>Morning Confidence</option>
+ <option>Ocean of Clarity</option>
+ <option>Rainy Conversations</option>
+ <option>Forest of Focus</option>
+ <option>Evening Reflection</option>
+ <option>Mountain Serenity</option>
+ <option>Deep Learning</option>
+ </select>
+ <p style="margin-top:15px">Volume</p>
+ <input type="range" min="0" max="100" value="25"
+ id="volume" oninput="setVolume()">
+ <button class="btn" style="width:100%" id="playmusic"
+ onclick="toggleMusic()">▶ Play relaxing music</button>
+</div>
+
+<main class="wrap" id="app"></main>
+<nav><div class="navinside" id="nav"></div></nav>
+<div id="toast" class="toast hide" role="status"></div>
+
+<script>
+/*
+ SPEAKWISE
+ 12 worlds × 5 modules × 5 lessons = 300 lessons.
+ Every module contains a principle, a practical tip,
+ a recommended behavior, a behavior to avoid, a red flag,
+ role-play guidance, and five lesson-specific situations.
+*/
+
+const worlds=[
+ ["🌱","Communication Foundations","#59c8aa","Build clarity, listening and expression."],
+ ["🦋","Confidence & Courage","#63b8e7","Speak even when you feel nervous."],
+ ["🧠","Emotional Intelligence","#8eaddf","Understand emotions and respond intentionally."],
+ ["💬","Powerful Conversations","#50c8bd","Connect naturally with other people."],
+ ["🤝","Negotiation Island","#e4b36e","Protect your interests and find agreement."],
+ ["⚖️","Argument Academy","#769bd6","Use logic, evidence and composure."],
+ ["🛡️","Difficult People","#8dc3a0","Recognize pressure and set healthy boundaries."],
+ ["💼","Workplace Communication","#4e9ebc","Navigate professional relationships."],
+ ["🎯","Job Interview Studio","#54c8a1","Prepare clear, relevant and honest answers."],
+ ["🛂","Immigration Preparation","#70b4db","Practice accurate, truthful communication."],
+ ["🎤","Public Speaking","#a4a1db","Engage audiences and organize ideas."],
+ ["👑","Communication Mastery","#e4bd59","Combine leadership, influence and empathy."]
+];
+
+const modules=[];
+function M(name,principle,tip,yes,no,red,good,bad,lessons){
+ modules.push({name,principle,tip,yes,no,red,good,bad,lessons});
+}
+
+/* WORLD 1 — COMMUNICATION FOUNDATIONS */
+
+M("Clarity before complexity",
+"Communication succeeds when the listener understands your intended meaning.",
+"Start with your main point. Add a reason and finish with the next step.",
+"Use concrete words, names and dates.",
+"Hide your request inside a long explanation.",
+"People repeatedly leave conversations with different expectations.",
+"State the main point and confirm the next step.",
+"Give a long explanation without making a clear request.",[
+["Say what you mean","Ask a colleague for an overdue report.","Please send the revised report by 3 p.m. today. Is that achievable?"],
+["The one-sentence message","Explain why a meeting is needed.","We need 20 minutes to decide who will own the launch tasks."],
+["Remove unnecessary jargon","Explain a technical delay to a customer.","The update needs one more safety check before we release it."],
+["Specific versus vague","Ask a housemate to help with cleaning.","Could you wash the dishes tonight while I clean the kitchen?"],
+["Close the communication loop","Finish a planning discussion.","I will draft the plan by Tuesday, and you will review it Wednesday. Is that right?"]
+]);
+
+M("Active listening",
+"Listening means understanding before preparing your response.",
+"Reflect the message and ask whether you understood correctly.",
+"Give attention and summarize the other person's meaning.",
+"Interrupt with advice before hearing the full concern.",
+"You are planning your rebuttal while someone is still speaking.",
+"Reflect what you heard and invite clarification.",
+"Immediately explain why your own experience matters more.",[
+["Listen without interrupting","A friend is describing a stressful week.","Take your time. I want to hear what happened."],
+["Reflect the main idea","A colleague says deadlines keep changing.","It sounds like the changing deadlines are making planning difficult. Is that right?"],
+["Listen for emotions","Someone describes feeling excluded.","That sounds lonely. What was the hardest part?"],
+["Ask before advising","A friend shares a relationship problem.","Would you prefer me to listen or help you think through options?"],
+["Check your understanding","Your manager gives complicated instructions.","Let me repeat the three priorities to make sure I understood them."]
+]);
+
+M("Questions that reveal",
+"Constructive questions invite information rather than force agreement.",
+"Use what and how questions when exploring a situation.",
+"Ask one relevant question at a time.",
+"Stack several accusations into one question.",
+"Someone demands an answer to a question containing a false assumption.",
+"Ask a neutral, open question.",
+"Ask an accusatory question that presumes wrongdoing.",[
+["Open-ended questions","A colleague seems unhappy with a plan.","What concerns do you have about the current plan?"],
+["Closed questions","You need to confirm a delivery date.","Can you deliver the package by Friday?"],
+["Follow-up questions","Someone says the project was difficult.","Which part created the biggest challenge?"],
+["Avoid leading questions","You want honest feedback on your proposal.","What do you think works well, and what would you change?"],
+["Clarify hidden assumptions","A customer says the service is unreliable.","Could you describe a recent occasion when it did not work as expected?"]
+]);
+
+M("Nonverbal communication",
+"Tone, posture and timing can influence how a message is received.",
+"Observe patterns, but confirm meaning rather than guessing.",
+"Respect cultural differences and individual comfort.",
+"Treat a facial expression as proof of dishonesty.",
+"Someone claims a single gesture proves what another person thinks.",
+"Use a calm tone and check understanding.",
+"Make assumptions about someone's intentions from one gesture.",[
+["Relax your posture","You are preparing for a difficult meeting.","I will settle my shoulders, breathe slowly and sit comfortably."],
+["Use a steady tone","You need to disagree during a meeting.","I see a risk in this approach. Could we examine it together?"],
+["Comfortable eye contact","A conversation partner rarely looks at you.","I will focus on what they say without demanding eye contact."],
+["Respect personal space","A person steps away while talking.","I will give them more space and continue at a comfortable distance."],
+["Read the room carefully","Your audience becomes unusually quiet.","Would it help if I paused for questions or explained that differently?"]
+]);
+
+M("Everyday expression",
+"Clear communication includes requests, appreciation, disagreement and repair.",
+"Name the behavior, describe its effect and offer a next step.",
+"Take responsibility for your meaning.",
+"Expect people to read your mind.",
+"Important requests are communicated through hints and resentment.",
+"Express the need respectfully and directly.",
+"Rely on hints and become upset when others miss them.",[
+["Make a direct request","You need a friend to return your book.","Could you bring my book back when we meet on Saturday?"],
+["Give genuine appreciation","A teammate helps solve a problem.","Thank you for testing those changes. You helped us avoid a delay."],
+["Disagree politely","A friend suggests an expensive restaurant.","I would prefer somewhere less expensive. Could we choose another place?"],
+["Repair a misunderstanding","Your message sounded more critical than intended.","I expressed that poorly. I meant to discuss the process, not criticize you personally."],
+["Foundation challenge","Organize a group activity with competing schedules.","Let us identify two possible dates, confirm availability and choose one by tonight."]
+]);
+
+/* WORLD 2 — CONFIDENCE */
+
+M("Act despite hesitation",
+"Confidence often develops through repeated manageable action.",
+"Use a short countdown as a cue to take one safe, useful step.",
+"Start before you feel completely ready.",
+"Wait for all nervousness to disappear.",
+"Fear is repeatedly preventing small, reasonable actions.",
+"Take one manageable step toward speaking.",
+"Avoid the conversation indefinitely.",[
+["The courage countdown","You want to ask a question in class.","I will count down from five and raise my hand."],
+["Speak first","You enter a small networking event.","Hello, I am Alex. What brought you here today?"],
+["Ask for assistance","You are stuck on an unfamiliar task.","Could you show me the first step so I can continue independently?"],
+["Volunteer an idea","Your team is asking for suggestions.","I have a possible approach. Could I walk you through it?"],
+["Recover after hesitation","You missed an opportunity to speak.","Before we finish, I would like to add one point."]
+]);
+
+M("Let go of approval",
+"You cannot control everyone's opinion, but you can choose your response.",
+"Separate your responsibility from another person's reaction.",
+"Make choices consistent with your values.",
+"Spend all your energy trying to prevent disagreement.",
+"You repeatedly abandon reasonable needs to obtain approval.",
+"Express your position while allowing others to disagree.",
+"Change your answer solely to gain approval.",[
+["Release other people's opinions","A coworker dislikes your presentation style.","I will consider useful feedback without assuming I must please everyone."],
+["Stop overexplaining","You decline an optional invitation.","Thank you for inviting me. I will not be able to attend."],
+["Accept disagreement","Your friend rejects your suggestion.","That is okay. We can have different preferences."],
+["Separate control from influence","A colleague ignores your recommendation.","I will document the concern and decide what action remains within my role."],
+["Choose your own response","Someone criticizes a reasonable personal choice.","I understand your perspective. This is the decision that works for me."]
+]);
+
+M("Assertive language",
+"Assertiveness respects both your needs and other people's rights.",
+"Replace vague apologies with clear, respectful requests when appropriate.",
+"State what you need without hostility.",
+"Confuse aggression with confidence.",
+"You feel unable to say no without inventing an excuse.",
+"Express a boundary directly and calmly.",
+"Agree unwillingly and become resentful later.",[
+["Say no respectfully","You are asked to take another weekend shift.","I am not available this weekend."],
+["Ask for your turn","Someone repeatedly interrupts you.","I would like to finish this thought, and then I will listen to your response."],
+["Own your recommendation","You have researched a better workflow.","I recommend testing the new workflow for two weeks."],
+["Request fair treatment","Your contribution was omitted from a report.","Please include my analysis in the contribution section."],
+["Be firm without hostility","Someone keeps insisting after you decline.","I understand your request, but my answer remains no."]
+]);
+
+M("Managing nervousness",
+"Nervousness is a normal response to uncertainty, not proof of failure.",
+"Slow your breathing, feel your feet on the floor and focus on one sentence.",
+"Pause when you need time to organize your thoughts.",
+"Rush through every answer to hide anxiety.",
+"Fear of making mistakes prevents honest participation.",
+"Pause and answer one point at a time.",
+"Speak as quickly as possible to escape the moment.",[
+["Ground yourself","You are waiting outside an interview room.","I will feel my feet on the floor and take a few comfortable breaths."],
+["Use a thinking pause","You receive an unexpected que
